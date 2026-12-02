@@ -29,8 +29,8 @@ export default function Admin(){
   }}
 >
   Logout
-   </div>
 </button>
+     </div>
  <section className="editor"><h2>{editing?"समाचार सम्पादन":"नयाँ समाचार प्रकाशित गर्नुहोस्"}</h2><form className="form" onSubmit={save}>
  <label>शीर्षक *<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
  <label>URL Slug (खाली राखे स्वतः बन्छ)<input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value})}/></label>
