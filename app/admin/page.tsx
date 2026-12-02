@@ -20,7 +20,15 @@ export default function Admin(){
  if(loading)return <main className="admin-shell">लोड हुँदैछ…</main>;
  if(!supabase)return <main className="admin-shell"><h1>Admin setup आवश्यक छ</h1><p>पहिले .env.local मा Supabase URL र anon key राख्नुहोस्।</p></main>;
  if(!session)return <main className="admin-shell"><a href="/" className="backlink">← वेबसाइटमा फर्कनुहोस्</a><div className="login-box"><div className="brandmark">MU</div><h1>Admin Login</h1><p>समाचार व्यवस्थापन गर्न लगइन गर्नुहोस्।</p><form onSubmit={login} className="form"><label>Email<input name="email" type="email" required/></label><label>Password<input name="password" type="password" required/></label><button className="primary">लगइन गर्नुहोस्</button></form>{message&&<p className="message">{message}</p>}</div></main>;
- return <main className="admin-shell"><div className="admin-top"><div><a href="/" className="backlink">← वेबसाइट हेर्नुहोस्</a><h1>समाचार व्यवस्थापन</h1></div><button className="secondary" onClick={async()=>{await if (!supabase) return;.await supabase.auth.signOut();}}>Logout</button></div>
+ return <main className="admin-shell"><div className="admin-top"><div><a href="/" className="backlink">← वेबसाइट हेर्नुहोस्</a><h1>समाचार व्यवस्थापन</h1></div><button
+  className="secondary"
+  onClick={async () => {
+    if (!supabase) return;
+    await supabase.auth.signOut();
+  }}
+>
+  Logout
+</button>
  <section className="editor"><h2>{editing?"समाचार सम्पादन":"नयाँ समाचार प्रकाशित गर्नुहोस्"}</h2><form className="form" onSubmit={save}>
  <label>शीर्षक *<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
  <label>URL Slug (खाली राखे स्वतः बन्छ)<input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value})}/></label>
